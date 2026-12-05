@@ -1,0 +1,12 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Temporary / local overrides
+*.tmp
+*.bak
+api/config.local.php

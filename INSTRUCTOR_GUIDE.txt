@@ -1,0 +1,108 @@
+================================================================================
+DEVVAULT — DIGITAL STOREFRONT MANAGEMENT SYSTEM
+Instructor Guide: How the Project Works & How to Test All Functionalities
+================================================================================
+
+Course       : Database Management Systems - Lab (CS-B, Batch 2025)
+Instructor   : Sir Sharik
+Institution  : Hyderabad Institute for Technology and Management Sciences (HITMS)
+Group Members: Muhammad Shariq (25BSCS146)
+               Abdul Sami KK   (25BSCS114)
+               Neha Nadeem     (25BSCS142)
+
+--------------------------------------------------------------------------------
+1. HOW THIS PROJECT WORKS
+--------------------------------------------------------------------------------
+DevVault is a Digital Storefront Management System built on a 3NF MySQL 8
+(InnoDB) database (`digital_storefront_db.sql`) connected to a responsive web
+GUI using HTML5, CSS3, Vanilla JavaScript, and PHP 8 (PDO).
+
+Key Architectural Layers:
+- Database (`digital_storefront_db.sql`):
+  6 normalized tables (`customers`, `products`, `digital_assets`, `orders`,
+  `order_items`, `secure_downloads`), 1 trigger (`trg_UpdateOrderTotal`),
+  1 stored procedure (`sp_GenerateSecureDownloadToken`), and 2 views
+  (`customer_portal_view`, `revenue_analytics_view`).
+- Backend API (`api/index.php`, `api/download.php`, `api/db.php`, `api/config.php`):
+  Uses PDO prepared statements and ACID transactions to execute storefront
+  operations directly against MySQL 8 without exposing raw asset file paths.
+- Protected Asset Storage (`storage/assets/` + `storage/.htaccess`):
+  Blocks direct URL access so files can only be downloaded through verified
+  24-hour tokens via `api/download.php?token=...`.
+- Web GUI (`index.html`, `css/styles.css`, `js/app.js`):
+  Responsive from 320px mobile screens to desktop monitors.
+  * Note: When hosted statically (such as GitHub Pages without PHP), the GUI
+    automatically runs in Static Preview Mode using browser storage so every
+    workflow can still be previewed. On XAMPP, the footer shows:
+    "Connected: MySQL (digital_storefront_db)".
+
+--------------------------------------------------------------------------------
+2. HOW TO VIEW & RUN WITH LIVE MYSQL (XAMPP)
+--------------------------------------------------------------------------------
+Option A — Standard XAMPP htdocs Setup:
+1. Open XAMPP Control Panel and start Apache and MySQL.
+2. Open phpMyAdmin (http://localhost/phpmyadmin), create a database named
+   `digital_storefront_db`, and import `digital_storefront_db.sql`.
+3. Copy this project folder into `C:\xampp\htdocs\digital_storefront`.
+   (Verify `api/config.php` matches your MySQL credentials; default is
+   host `127.0.0.1`, user `root`, empty password.)
+4. Open your browser and visit:
+   http://localhost/digital_storefront/
+
+Option B — Quick Launch with XAMPP PHP Built-in Server (No Folder Copy):
+1. Ensure MySQL is running and `digital_storefront_db` is imported.
+2. Open a terminal inside this project folder and run:
+   C:\xampp\php\php.exe -S 127.0.0.1:8080
+3. Open http://127.0.0.1:8080 in your browser.
+
+--------------------------------------------------------------------------------
+3. STEP-BY-STEP FUNCTIONALITY & DATABASE VERIFICATION GUIDE
+--------------------------------------------------------------------------------
+The homepage also summarizes these 6 checks under "Core Functionalities &
+Problems Solved". You can verify each one directly in the GUI:
+
+1) Locked Order Pricing (Solves Historical Price Audit Drift)
+   - Open "Customer Portal" and select `shariq@hitms.edu.pk`.
+   - Look at Order #1: "E-Commerce Admin Dashboard" shows $49.99 locked even
+     though its current catalog price is $99.99.
+   - Go to "Manage Store", change any product's base price, and re-check
+     "Orders & Locked Price Audit" or "Customer Portal" — past orders stay
+     locked at their original purchase price.
+
+2) Multi-File Product Bundles (Solves 1:N Asset Encapsulation)
+   - On the "Storefront" tab, notice "E-Commerce Admin Dashboard" bundles
+     multiple files (`react_admin_v1.zip` and `react_admin_docs.pdf`).
+   - Click "View Files" on any product card, or attach an additional versioned
+     file in "Manage Store -> Catalog Pricing & Multi-File Assets".
+
+3) Expiring Download Links & Pending Order Block (Stored Procedure Security)
+   - Open "Storefront", add a product to Cart, open Cart, enter an email (e.g.
+     `sami@hitms.edu.pk`), set Order Mode to "Pay Later (Pending)", and click
+     "Place Order".
+   - In "Customer Portal -> Purchased Digital Assets", click "Generate 24h
+     Link" on that Pending order. The database stored procedure
+     (`sp_GenerateSecureDownloadToken`) raises SQLSTATE 45000 and blocks it.
+   - Click "Complete Payment" on the Pending order, then click "Generate 24h
+     Link" again. A 24-hour MD5 token is created and "Download File" streams
+     the protected file while incrementing `download_count`.
+
+4) Automatic Order Totals & Safe Checkout (Trigger + ACID Transaction)
+   - Add two or more products to the Cart and complete checkout.
+   - PHP wraps customer creation, order creation, and line-item inserts in a
+     database transaction; MySQL trigger `trg_UpdateOrderTotal` computes
+     `orders.total_amount` automatically from `order_items.price_at_purchase`.
+
+5) Protected Customer Records (Foreign Key ON DELETE RESTRICT)
+   - Go to "Manage Store -> Customer Directory".
+   - Click "Delete" next to a customer who has existing orders (such as
+     `shariq@hitms.edu.pk`). Deletion is safely blocked by the MySQL
+     `ON DELETE RESTRICT` foreign key constraint.
+   - Add a brand-new customer email (0 orders) using "Add Customer", then
+     click "Delete" on that new customer — deletion succeeds cleanly.
+
+6) Live Framework Sales Analytics (SQL View Aggregation)
+   - Go to "Manage Store -> Sales by Framework" (powered by
+     `revenue_analytics_view`).
+   - Place and complete a new order in the Storefront, then return to "Manage
+     Store" to see unit counts and framework revenue update immediately.
+================================================================================

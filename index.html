@@ -5,11 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevVault — Digital Storefront Management System</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/presentation.css">
 </head>
-<body>
+<body class="on-cover">
+    <section class="tab-panel is-active cover" id="tab-home" aria-labelledby="projectTitle">
+        <header class="cover-header">
+            <img src="images/logo.png" width="651" height="170" alt="Hyderabad Institute for Technology and Management Sciences">
+            <div>Department of Computer Science<small>CS – B &nbsp; / &nbsp; Batch 2025</small></div>
+        </header>
+        <div class="cover-main">
+            <div class="intro">
+                <p class="course">Database Management Systems · Lab</p>
+                <h1 id="projectTitle">Dev<span>Vault</span></h1>
+                <p class="subtitle">Digital Storefront Management System</p>
+                <button class="launch" type="button" data-jump-tab="storefront" disabled>Open Storefront
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+                </button>
+            </div>
+            <img class="cover-art" src="images/vault.svg" width="560" height="440" alt="">
+        </div>
+        <footer class="credits">
+            <div><h2>Submitted by</h2>
+                <ul>
+                    <li>Muhammad Shariq<small>25BSCS146</small></li>
+                    <li>Abdul Sami KK<small>25BSCS114</small></li>
+                    <li>Neha Nadeem<small>25BSCS142</small></li>
+                </ul>
+            </div>
+            <div><h2>Submitted to</h2>Sir Sharik<small>Course Instructor</small></div>
+        </footer>
+    </section>
     <header class="site-header">
         <div class="container header-inner">
-            <a href="#storefront" class="brand" data-nav="storefront">
+            <a href="#home" class="brand" data-jump-tab="home" aria-label="DevVault project cover">
                 <span class="brand-mark" aria-hidden="true">DV</span>
                 <span class="brand-text">
                     <strong>DevVault</strong>
@@ -39,7 +67,7 @@
 
     <main class="container main-content">
         <!-- ==================== TAB 1: STOREFRONT ==================== -->
-        <section id="tab-storefront" class="tab-panel is-active" aria-labelledby="storefrontHeading">
+        <section id="tab-storefront" class="tab-panel" aria-labelledby="storefrontHeading">
             <div class="hero-card">
                 <div class="hero-copy">
                     <span class="eyebrow">Digital Templates &amp; Software Kits</span>

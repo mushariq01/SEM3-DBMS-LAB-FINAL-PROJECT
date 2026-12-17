@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="#132940" font-family="Arial,sans-serif"><rect fill="#a9ded9" width="480" height="200"/>
+<g transform="rotate(-9 240 100)">
+<rect x="103" y="10" width="130" height="240" rx="20" fill="white" stroke="#13394a" stroke-width="5"/>
+<rect x="115" y="56" width="106" height="68" rx="9" fill="#116965"/>
+<text x="119" y="43" font-weight="bold">Wallet</text>
+<text x="126" y="86" fill="white">$4,512.00</text>
+<path stroke="#95efe2" stroke-width="4" d="M127 108h32m33 0h14"/>
+<path stroke="#c4d9df" stroke-width="7" d="M122 149h87m-87 20h55m-55 20h72"/>
+<rect x="248" y="-18" width="130" height="212" rx="20" fill="#14394b" stroke="#092136" stroke-width="5"/>
+<text x="265" y="27" fill="white">Spending</text>
+<circle cx="313" cy="90" r="35" stroke="#427688" stroke-width="14"/>
+<circle cx="313" cy="90" r="35" stroke="#80f0d3" stroke-width="14" stroke-dasharray="147 220"/>
+<path d="M269 155h88" stroke="#80f0d3" stroke-width="10" stroke-linecap="round"/></g></svg>

@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="#132940" font-family="Arial,sans-serif"><rect fill="#f6dab2" width="480" height="200"/>
+<rect x="64" y="22" width="352" height="200" rx="10" fill="#fffaf2"/>
+<circle cx="88" cy="43" r="8" fill="#ed7846"/>
+<path stroke="#23354b" stroke-width="4" d="M103 43h45m114 0h26m14 0h26m14 0h12"/>
+<rect x="366" y="36" width="32" height="14" rx="7"/>
+<g font-size="23" font-weight="bold"><text x="88" y="100">Make space</text><text x="88" y="126">for ideas.</text></g>
+<rect x="88" y="148" width="75" height="20" rx="10"/>
+<path fill="#ed7846" d="M248 185V131a47 47 0 0 1 94 0v54Z"/>
+<circle cx="349" cy="99" r="30" fill="#ffbe4f"/>
+<path fill="#143a56" d="M304 185a44 44 0 0 1 88 0Z"/></svg>

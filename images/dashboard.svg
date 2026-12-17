@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="#132940" font-family="Arial,sans-serif"><rect fill="#c9def6" width="480" height="200"/>
+<rect x="64" y="22" width="352" height="200" rx="10" fill="white"/>
+<path fill="#153454" d="M64 32q0-10 10-10h58v178H64Z"/>
+<path stroke="#8cb7ea" stroke-width="5" d="M78 47h36M78 76h38M78 95h32M78 114h35M78 133h24"/>
+<text x="151" y="52" font-size="16" font-weight="bold">Sales overview</text>
+<path stroke="#e3edf8" d="M154 85H395M154 112H395M154 139H395M154 166H395"/>
+<path fill="#387dd7" fill-opacity=".14" d="M154 152l37-29 25 7 36-32 45 14 42-36 26 14 30-23v108H154Z"/>
+<path fill="none" stroke="#387dd7" stroke-width="4" d="M154 152l37-29 25 7 36-32 45 14 42-36 26 14 30-23"/></svg>

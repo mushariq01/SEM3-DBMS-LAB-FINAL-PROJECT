@@ -10,7 +10,7 @@
 
     const state = {
         mode: 'checking', // 'mysql' | 'preview'
-        activeTab: 'storefront',
+        activeTab: 'home',
         products: [],
         frameworks: [],
         selectedFramework: 'ALL',
@@ -176,9 +176,10 @@
 
     /* ==================== Tab Routing ==================== */
     function switchTab(tabName) {
-        if (!['storefront', 'portal', 'admin'].includes(tabName)) {
-            tabName = 'storefront';
+        if (!['home', 'storefront', 'portal', 'admin'].includes(tabName)) {
+            tabName = 'home';
         }
+        document.body.classList.toggle('on-cover', tabName === 'home');
         state.activeTab = tabName;
 
         el.navLinks.forEach((btn) => {
@@ -188,7 +189,7 @@
             panel.classList.toggle('is-active', panel.id === `tab-${tabName}`);
         });
 
-        if (window.location.hash !== `#${tabName}`) {
+        if (window.location.hash !== `#${tabName}` && (tabName !== 'home' || window.location.hash)) {
             history.replaceState(null, '', `#${tabName}`);
         }
 
@@ -260,6 +261,7 @@
 
                 return `
                     <article class="product-card">
+                        <img class="preview" src="images/${({1:'dashboard', 2:'mobile', 3:'landing'})[product.product_id] || 'vault'}.svg" alt="">
                         <div>
                             <div class="product-top">
                                 <span class="badge badge-framework">${escapeHtml(product.framework)}</span>
@@ -801,9 +803,10 @@
         });
 
         document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (event) => {
+                event.preventDefault();
                 switchTab(btn.dataset.jumpTab);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: 'instant' });
             });
         });
 
@@ -990,7 +993,8 @@
         await detectBackendMode();
 
         const hashTab = window.location.hash.replace('#', '');
-        switchTab(['storefront', 'portal', 'admin'].includes(hashTab) ? hashTab : 'storefront');
+        switchTab(hashTab);
+        document.querySelector('.launch').disabled = false;
     }
 
     init();
